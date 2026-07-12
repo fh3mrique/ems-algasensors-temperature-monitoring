@@ -11,7 +11,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-    public static final String QUEUE = "temperature-monitoring.process-temperature-received.v1.e";
+    public static final String QUEUE_PROCESS_TEMPERATURE = "temperature-monitoring.process-temperature-received.v1.e";
+    public static final String QUEUE_ALERTING = "temperature-monitoring.alerting-received.v1.e";
 
     @Bean
     public Jackson2JsonMessageConverter jackson2JsonMessageConverter(ObjectMapper objectMapper){
@@ -30,14 +31,25 @@ public class RabbitMQConfig {
     }
 
     @Bean
-    public Queue queue(){
+    public Queue queueProcessTemperature(){
         return QueueBuilder
-                .durable(QUEUE)
+                .durable(QUEUE_PROCESS_TEMPERATURE)
                 .build();
     }
 
     @Bean
-    public Binding binding(){
-       return BindingBuilder.bind(queue()).to(exchange());
+    public Queue queueAlerting(){
+        return QueueBuilder
+                .durable(QUEUE_ALERTING)
+                .build();
+    }
+
+    @Bean
+    public Binding bindingProcessingTemperature(){
+       return BindingBuilder.bind(queueProcessTemperature()).to(exchange());
+    }
+    @Bean
+    public Binding bindingAlerting(){
+       return BindingBuilder.bind(queueAlerting()).to(exchange());
     }
 }
