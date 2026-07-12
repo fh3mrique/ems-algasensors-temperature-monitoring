@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class SensorAlertController {
 
-    private SensorAlertRepository sensorAlertRepository;
+    private final SensorAlertRepository sensorAlertRepository;
 
 
     @GetMapping
